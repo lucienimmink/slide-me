@@ -54,7 +54,7 @@
       display: block;
     }
   }
-  li.checked { list-style-type: '✅ '; }
+  li:is(.check, .checked) { list-style-type: '✅ '; }
   li.error { list-style-type: '⛔ '; }
 
   dt { font-weight: bold; }

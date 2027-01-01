@@ -48,10 +48,11 @@ lang: en
 ```
 
 - **Front matter** (optional): `title`, `lang`, `theme` and `components`.
-- **Slide**: `data-theme` (`black`, `yellow` or `white`; stays in effect until the next one), `data-background-emoji`, `data-background-color`, `data-background-image` with `data-background-alt` and `data-background-size="contain"`.
+- **Slide**: `data-theme` (`black`, `yellow` or `white`; stays in effect until the next one), `data-background-emoji` (fits the slide, faintly behind the text), `data-background-color`, `data-background-image` (covers the slide) with `data-background-alt` and `data-background-size="contain"`.
 - **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `data-fragment-index` sets the order.
 - **Code**: ` ```js[0|5,9|12-14] ` highlights lines step by step; `0` shows all.
-- **Classes**: `checked`, `error`, `circle`, `image`, `filename`, `icon`, `icon-inline`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
+- **List items**: `check` (or `checked`) shows ✅ instead of a bullet, `error` shows ⛔.
+- **Classes**: `circle`, `image`, `filename`, `icon`, `icon-inline`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
 - **Video**: `data-autoplay` plays while the slide is shown.
 - **Animation between slides**: give an element on both slides the same `style="view-transition-name: …"`.
 - **`Note:`** starts speaker notes. They are kept off the slide; there is no presenter view yet.

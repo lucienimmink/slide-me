@@ -51,10 +51,13 @@ body {
   position: absolute;
   inset: 0;
   display: grid;
-  place-content: end center;
-  font-size: 100vh;
-  line-height: 0.96;
-  opacity: 0.15;
+  place-content: center;
+  /* Emoji are drawn larger than their font size and a little high: this fits them from edge to edge. */
+  font-size: 86vmin;
+  line-height: 1;
+  translate: 0 0.037em;
+  white-space: nowrap;
+  opacity: 0.1;
   filter: blur(2px);
 }
 
