@@ -80,6 +80,19 @@ body {
   img { display: block; }
 }
 
+clippy-element {
+  position: fixed;
+  right: 4vmin;
+  bottom: 20vmin;
+  transform-origin: 100% 100%;
+  scale: 0;
+  opacity: 0;
+  transition: scale 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  view-transition-name: clippy;
+
+  &[data-shown] { scale: 1.6; opacity: 1; }
+}
+
 .blackout {
   position: fixed;
   inset: 0;

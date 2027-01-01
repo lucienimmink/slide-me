@@ -323,6 +323,13 @@ export class SlideDeck extends LitElement {
       </a>
       <p class="visually-hidden" role="status">${this.label(current, this.index)}</p>
       <div class="blackout" ?hidden=${!this.paused}></div>
+      ${this.slides.some(({ data }) => data.clippy)
+        ? html`<clippy-element
+            .speakText=${current.data.clippy ?? ''}
+            ?data-shown=${current.data.clippy && !this.overview}
+            ?inert=${!current.data.clippy}
+          ></clippy-element>`
+        : nothing}
       ${this.renderHelp()}
     `;
   }
