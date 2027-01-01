@@ -106,6 +106,17 @@
     background: white;
   }
 
+  .reveal-album {
+    display: inline-block;
+    width: 10em;
+    white-space: nowrap;
+  }
+  .album-art-grid {
+    display: flex;
+    gap: 0.4em;
+    justify-content: center;
+  }
+
   /* Helpers for `.element: class="…"`. */
   .circle { border-radius: 50%; box-shadow: var(--shadow); }
   .image { border-radius: 5px; box-shadow: var(--shadow); }
