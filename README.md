@@ -1,6 +1,12 @@
 # Slide me
 
+[Try it at www.arielext.org/slide-me](https://www.arielext.org/slide-me/)
+
 Presents slide decks written in Markdown. Built with TypeScript, [Lit](https://lit.dev) and plain CSS; Lit is the only runtime dependency.
+
+![A slide with a list, of which two steps have passed and the third is current](docs/steps.png)
+
+![The overview, with all slides of the demo deck](docs/overview.png)
 
 ```sh
 pnpm install
