@@ -56,7 +56,7 @@ lang: en
 ```
 
 - **Front matter** (optional): `title`, `lang`, `theme` and `components`.
-- **Slide**: `data-theme` (`black`, `yellow` or `white`; stays in effect until the next one), `data-background-emoji` (fits the slide, faintly behind the text), `data-background-color`, `data-background-image` (covers the slide) with `data-background-alt` and `data-background-size="contain"`.
+- **Slide**: `data-theme` (`black`, `yellow` or `white`; stays in effect until the next one), `data-background-emoji` (fits the slide, faintly behind the text), `data-background-color`, `data-background-image` (covers the slide) with `data-background-alt` and `data-background-size="contain"`, and `data-clippy` with what Clippy has to say.
 - **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `highlight-red` is visible from the start and changes colour at its step; any CSS colour name works, and `highlight-current-red` changes back at the next step. `data-fragment-index` sets the order.
 - **Code**: ` ```js[0|5,9|12-14] ` highlights lines step by step; `0` shows all.
 - **List items**: `check` (or `checked`) shows ✅ instead of a bullet, `error` shows ⛔.
@@ -70,7 +70,7 @@ The Markdown parser is a small one. It has no reference links, indented code blo
 
 ## Web components
 
-Use a tag in the Markdown, and the file with that name loads by itself: `<hello-world>` is `contents/<deck>/components/hello-world.ts`, or else `components/hello-world.ts`. List tags that are only used indirectly in the front matter: `components: hello-world, my-chart`.
+Use a tag in the Markdown, and the file with that name loads by itself: `<hello-world>` is `contents/<deck>/components/hello-world.ts`, or else `components/hello-world.ts`. List tags that are only used indirectly in the front matter: `components: hello-world, my-chart`. `<api-viewer>` loads the components in its manifest by itself.
 
 ## Decks from elsewhere
 
