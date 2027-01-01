@@ -7,6 +7,7 @@ pnpm install
 pnpm dev       # http://localhost:5173, reloads when a deck changes
 pnpm test
 pnpm build     # static site in dist/, works from any path
+pnpm run deploy   # builds, and copies to www.arielext.org/slide-me/
 ```
 
 ## Opening a deck

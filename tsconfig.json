@@ -15,5 +15,5 @@
     "useDefineForClassFields": false,
     "skipLibCheck": true
   },
-  "include": ["src", "components", "contents", "tests", "vite.config.ts"]
+  "include": ["src", "components", "contents", "tests", "scripts", "vite.config.ts"]
 }
