@@ -1,0 +1,22 @@
+/* Print to PDF: one slide per page, with every step shown. */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  * { print-color-adjust: exact; }
+
+  .slides { display: block; }
+  .slide {
+    display: block;
+    break-after: page;
+    break-inside: avoid;
+
+    &:last-child { break-after: auto; }
+  }
+  .content .fragment[data-step] { opacity: 1; visibility: inherit; }
+  .content .line.dimmed { opacity: 1; }
+  .content pre > code { max-height: none; overflow: visible; }
+  .powered-by, .blackout { display: none; }
+}

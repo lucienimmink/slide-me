@@ -1,0 +1,8 @@
+/* Later layers win, whatever their selectors weigh. Styles written in a deck are unlayered and beat all. */
+@layer theme, content, code, deck, print;
+
+@import './theme.css' layer(theme);
+@import './content.css' layer(content);
+@import './code.css' layer(code);
+@import './deck.css' layer(deck);
+@import './print.css' layer(print);

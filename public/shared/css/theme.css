@@ -1,0 +1,46 @@
+@font-face {
+  font-family: Barlow;
+  src: url('../fonts/barlow-regular-webfont.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: bold;
+  src: url('../fonts/barlow-bold-webfont.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --trsit-black: black;
+  --trsit-yellow: #ffe000;
+
+  --font-main: Barlow, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-emphasis: Reckless, var(--font-main);
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --shadow: 0 3px 5px rgb(0 0 0 / 0.2), 0 5px 10px rgb(0 0 0 / 0.25), 0 20px 20px rgb(0 0 0 / 0.15);
+}
+
+/* On <html> for the page around the slides, and on every slide for the slide itself. */
+[data-theme] {
+  --background: var(--trsit-black);
+  --color: var(--trsit-yellow);
+  --tint: color-mix(in srgb, var(--color) 15%, transparent);
+
+  color: var(--color);
+  background-color: var(--background);
+
+  &[data-theme='yellow'] {
+    --background: var(--trsit-yellow);
+    --color: var(--trsit-black);
+  }
+  &[data-theme='white'] {
+    --background: white;
+    --color: var(--trsit-black);
+  }
+}
+
+::selection {
+  color: var(--background);
+  background-color: var(--color);
+}

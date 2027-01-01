@@ -1,0 +1,53 @@
+/* Colours after Night Owl by Sarah Drasner (MIT). */
+.content {
+  code {
+    font-family: var(--font-code);
+    tab-size: 2;
+  }
+  :not(pre) > code {
+    padding: 0.1em 0.3em;
+    font-size: 0.85em;
+    background-color: var(--tint);
+    border-radius: 0.2em;
+  }
+
+  pre {
+    width: 90%;
+    margin: var(--gap) auto;
+    font-size: 0.55em;
+    line-height: 1.2;
+    text-align: start;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 0.15);
+
+    > code {
+      position: relative;
+      display: block;
+      max-height: 22em;
+      padding: 0.25em 0.5em;
+      overflow: auto;
+      color: #d6deeb;
+      background-color: #011627;
+      scrollbar-width: thin;
+      scrollbar-color: #5f7e97 transparent;
+      touch-action: auto;
+    }
+  }
+  .line {
+    display: block;
+    transition: opacity 0.3s;
+
+    &.dimmed { opacity: 0.4; }
+  }
+}
+
+::highlight(code-comment) { color: #7c9090; }
+::highlight(code-string) { color: #ecc48d; }
+::highlight(code-number) { color: #f78c6c; }
+::highlight(code-literal) { color: #ff6b85; }
+::highlight(code-keyword) { color: #c792ea; }
+::highlight(code-type) { color: #ffcb8b; }
+::highlight(code-function) { color: #82aaff; }
+::highlight(code-tag) { color: #7fdbca; }
+::highlight(code-attribute) { color: #80cbc4; }
+::highlight(code-variable) { color: #addb67; }
+::highlight(code-meta) { color: #82aaff; }
