@@ -51,8 +51,9 @@ export function renderDeck(deck: DeckSource, location: DeckLocation): Slide[] {
  * The `.slide` attributes end up on the returned `<body>`.
  */
 function parse(html: string, trusted: boolean): HTMLElement {
+  // Not Document.parseHTMLUnsafe(): in Chromium 156 that drops comments, and with them all attributes.
   // Without an explicit <body>, a leading comment or <style> would end up outside of it.
-  const { body } = Document.parseHTMLUnsafe(`<!doctype html><body>${html}`);
+  const { body } = new DOMParser().parseFromString(`<!doctype html><body>${html}`, 'text/html');
   applyComments(body);
   if (trusted) return body;
 
