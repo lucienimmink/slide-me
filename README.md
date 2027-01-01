@@ -53,6 +53,7 @@ lang: en
 - **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `highlight-red` is visible from the start and changes colour at its step; any CSS colour name works, and `highlight-current-red` changes back at the next step. `data-fragment-index` sets the order.
 - **Code**: ` ```js[0|5,9|12-14] ` highlights lines step by step; `0` shows all.
 - **List items**: `check` (or `checked`) shows ✅ instead of a bullet, `error` shows ⛔.
+- **Live HTML**: ` ```html ` blocks can be edited on the slide. An element with `data-edit` on the same slide shows the result, web components included, and keeps clicks and the space bar to itself. `Esc` or a click elsewhere ends editing.
 - **Classes**: `circle`, `image`, `filename`, `icon`, `icon-inline`, `svg-white`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
 - **Video**: `data-autoplay` plays while the slide is shown.
 - **Animation between slides**: give an element on both slides the same `style="view-transition-name: …"`.

@@ -62,9 +62,15 @@ export class HelloWorld extends LitElement {
 
 ### Web components
 
+```html
 <hello-world type="amazing"></hello-world>
+```
 
-Loaded from this deck’s own `components` folder, just because it is on this slide
+<div data-edit>
+  <hello-world type="amazing"></hello-world>
+</div>
+
+Edit the code to see it change
 
 ---
 

@@ -27,9 +27,7 @@ const URL_ATTRIBUTES = ['src', 'href', 'poster'];
 export function renderDeck(deck: DeckSource, location: DeckLocation): Slide[] {
   let theme = deck.meta.theme ?? 'black';
   return deck.slides.map(({ h, v, markdown: source, notes }) => {
-    const body = parse(markdown(source), location.trusted);
-    resolveUrls(body, location);
-
+    const body = renderHtml(markdown(source), location);
     const { dataset: data, className } = body;
     theme = data.theme ?? theme;
     const background = data.backgroundImage && resolve(data.backgroundImage, location);
@@ -44,6 +42,13 @@ export function renderDeck(deck: DeckSource, location: DeckLocation): Slide[] {
     const title = (heading ?? data.backgroundAlt ?? content.querySelector('img')?.alt ?? '').replace(/\s+/g, ' ').trim();
     return { h, v, title, data, className, theme, background, notes, content, steps: collectSteps(content) };
   });
+}
+
+/** HTML from a deck, safe to put on the page. */
+export function renderHtml(html: string, location: DeckLocation): HTMLElement {
+  const body = parse(html, location.trusted);
+  resolveUrls(body, location);
+  return body;
 }
 
 /**
@@ -119,14 +124,21 @@ function resolveUrls(body: HTMLElement, location: DeckLocation): void {
 }
 
 /** Wraps every line in an element, so that lines can be dimmed and scrolled to. */
-function splitLines(code: HTMLElement): void {
-  const lines = code.textContent.split('\n').map((text) => {
+export function splitLines(code: HTMLElement): void {
+  const lines = code.textContent.replace(/\n$/, '').split('\n').map((text) => {
     const line = document.createElement('span');
     line.className = 'line';
     line.textContent = `${text}\n`;
     return line;
   });
   code.replaceChildren(...lines);
+}
+
+/** Undoes splitLines(). @returns whether there was something to undo */
+export function joinLines(code: HTMLElement): boolean {
+  if (!code.querySelector('.line')) return false;
+  code.textContent = code.textContent;
+  return true;
 }
 
 /** `"0|5,9|12-14"` → the line numbers per step; an empty set means "everything". */

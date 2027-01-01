@@ -2,9 +2,10 @@ import { html, LitElement, nothing, type PropertyValues } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { loadComponents } from './components.ts';
 import { deckTitle, parseDeck } from './deck.ts';
+import { makeEditable } from './editor.ts';
 import { highlight } from './highlight.ts';
-import { applySteps, renderDeck, type Slide } from './render.ts';
-import { load, locate } from './source.ts';
+import { applySteps, renderDeck, renderHtml, type Slide } from './render.ts';
+import { load, locate, type DeckLocation } from './source.ts';
 
 type Direction = 'forward' | 'backward';
 interface NavigationInfo {
@@ -12,6 +13,11 @@ interface NavigationInfo {
   step: number;
   direction: Direction;
 }
+
+/** Web components on a slide, and everything in a `data-edit` element, handle clicks and the space bar themselves. */
+const isLive = (target: EventTarget) =>
+  target instanceof Element &&
+  ((target.localName.includes('-') && target.localName !== 'slide-deck') || target.matches('[data-edit]'));
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -36,6 +42,8 @@ export class SlideDeck extends LitElement {
   private listeners?: AbortController;
   /** A change whose view transition has yet to call it. */
   private pending?: () => void;
+  /** Whether code was being edited when the pointer went down. */
+  private editing = false;
   private swipe?: { x: number; y: number };
 
   protected override createRenderRoot() {
@@ -66,10 +74,26 @@ export class SlideDeck extends LitElement {
       this.index = Math.max(this.find(window.location.hash, slides), 0);
       this.slides = slides;
       await this.updateComplete;
-      highlight(this);
+      for (const code of this.querySelectorAll<HTMLElement>('pre > code')) highlight(code);
+      for (const slide of slides) this.makeEditable(slide, location);
       await loadComponents(this, location.folder, source.meta.components);
     } catch (error) {
       this.error = error instanceof Error ? error.message : String(error);
+    }
+  }
+
+  /** Every html code block can be edited; the element with `data-edit` on the same slide shows the result. */
+  private makeEditable(slide: Slide, location: DeckLocation) {
+    const result = slide.content.querySelector('[data-edit]');
+    for (const code of slide.content.querySelectorAll<HTMLElement>('pre > code[data-lang=html]')) {
+      makeEditable(
+        code,
+        (html) => {
+          result?.replaceChildren(...renderHtml(html, location).childNodes);
+          if (result) void loadComponents(result, location.folder);
+        },
+        () => applySteps(slide, slide === this.slides[this.index] ? this.step : 0),
+      );
     }
   }
 
@@ -166,10 +190,19 @@ export class SlideDeck extends LitElement {
   private onKeydown = (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || this.help?.open) return;
     // Keys belong to whatever control is being used on the slide, also inside a web component.
-    const target = event.composedPath()[0];
-    if (target instanceof Element) {
-      if (target.matches('input, textarea, select, video, audio, [contenteditable], [role=tab], [role=slider]')) return;
-      if (target.matches('a, button, summary') && (event.key === ' ' || event.key === 'Enter')) return;
+    const path = event.composedPath();
+    const target = path[0];
+    if (target instanceof HTMLElement && target.isContentEditable) {
+      // While editing, all keys are for the text, but for those of a presenter remote and the way out.
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        target.blur();
+      }
+      if (event.key !== 'PageDown' && event.key !== 'PageUp') return;
+    } else if (target instanceof Element) {
+      if (target.matches('input, textarea, select, video, audio, [role=tab], [role=slider]')) return;
+      const inUse = target.matches('a, button, summary') || path.some(isLive);
+      if (inUse && (event.key === ' ' || event.key === 'Enter')) return;
     }
 
     const actions: Record<string, () => void> = {
@@ -199,14 +232,15 @@ export class SlideDeck extends LitElement {
 
   /** A click anywhere on the slide is "next", except on something that has a use for it itself. */
   private onClick = (event: MouseEvent) => {
-    if (this.overview || event.defaultPrevented || !getSelection()?.isCollapsed) return;
+    // The click that ends editing does just that.
+    if (this.overview || this.editing || event.defaultPrevented || !getSelection()?.isCollapsed) return;
     const path = event.composedPath();
     const inUse = path
       .slice(0, path.indexOf(event.currentTarget!))
       .some(
         (target) =>
-          target instanceof Element &&
-          (target.localName.includes('-') ||
+          isLive(target) ||
+          (target instanceof Element &&
             target.matches('a, button, input, select, textarea, label, summary, video, audio, iframe, [contenteditable]')),
       );
     if (inUse) return;
@@ -215,6 +249,7 @@ export class SlideDeck extends LitElement {
   };
 
   private onPointerDown = (event: PointerEvent) => {
+    this.editing = document.activeElement instanceof HTMLElement && document.activeElement.isContentEditable;
     this.swipe = event.pointerType === 'touch' && event.isPrimary ? { x: event.clientX, y: event.clientY } : undefined;
   };
 
