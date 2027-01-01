@@ -102,7 +102,7 @@ function commentTarget(comment: Comment): Element {
   return node?.nodeType === Node.ELEMENT_NODE ? (node as Element) : comment.parentElement!;
 }
 
-function resolve(url: string, { url: base, root, shared }: DeckLocation): string {
+function resolve(url: string, { base, root, shared }: DeckLocation): string {
   if (shared && url.startsWith('/shared/')) return new URL(url.slice('/shared/'.length), shared).href;
   if (/^\/(?!\/)/.test(url)) return new URL(url.slice(1), root).href;
   return URL.canParse(url, base) ? new URL(url, base).href : url;

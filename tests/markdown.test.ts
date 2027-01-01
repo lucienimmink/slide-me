@@ -48,3 +48,7 @@ test('blockquotes and tables', () => {
     '<table>\n<thead><tr><th>a</th><th style="text-align: center">b</th></tr></thead>\n' +
     '<tbody><tr><td>1</td><td style="text-align: center">2</td></tr></tbody>\n</table>');
 });
+
+test('Markdown comments are left out', () => {
+  assert.equal(markdown('a\n\n[comment]: <> (hidden)\n[//]: # (hidden)\n\nb'), '<p>a</p>\n<p>b</p>');
+});

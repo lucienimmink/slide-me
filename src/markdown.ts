@@ -83,6 +83,9 @@ const QUOTE = /^ {0,3}> ?/;
 const ITEM = /^( {0,3})([-*+]|\d{1,9}[.)])(?:( +)(.*)|\s*)$/;
 const TABLE_DELIMITER = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
 
+/** `[comment]: <> (text)` and `[//]: # (text)`: a link definition to nowhere, used as a comment. */
+const MARKDOWN_COMMENT = /^ {0,3}\[[^\]]+\]:\s*(?:<>|#)(?:\s.*)?$/;
+
 const HTML_RAW = /^ {0,3}<(script|pre|style|textarea)\b/i;
 const HTML_COMMENT = /^ {0,3}<!--/;
 const HTML_BLOCK =
@@ -131,7 +134,7 @@ function blocks(lines: string[], tight: boolean): string {
     const line = lines[i]!;
     let match: RegExpExecArray | null;
 
-    if (blank(line)) {
+    if (blank(line) || MARKDOWN_COMMENT.test(line)) {
       i++;
     } else if ((match = FENCE.exec(line))) {
       const indent = line.search(/\S/);

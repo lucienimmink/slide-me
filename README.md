@@ -23,6 +23,7 @@ GitHub links (`github.com/…/blob/…`) work as they are, for public repositori
 ## Where things go
 
 ```
+contents/talks.json              decks from elsewhere to list on the start page
 contents/<deck>/index.md         the slides
 contents/<deck>/assets/          images and video of this deck
 contents/<deck>/components/      web components of this deck
@@ -30,7 +31,7 @@ components/                      web components for every deck
 public/shared/                   fonts, css and images for every deck
 ```
 
-In a deck, `/shared/…` points to `public/shared`, any other leading slash (`/assets/photo.jpg`) to the deck's own folder, and relative URLs to the Markdown file's location. In a deck from elsewhere, a leading slash points to the root of its GitHub repository or server.
+In a deck, `/shared/…` points to `public/shared`, any other leading slash (`/assets/photo.jpg`) to the deck's own folder, and relative URLs to the Markdown file's location. In a deck from elsewhere, a leading slash points to the root of its GitHub repository or server. If that deck is in the repository's `src` or `content` folder, relative URLs start at the root too.
 
 ## Writing slides
 
@@ -52,7 +53,7 @@ lang: en
 - **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `data-fragment-index` sets the order.
 - **Code**: ` ```js[0|5,9|12-14] ` highlights lines step by step; `0` shows all.
 - **List items**: `check` (or `checked`) shows ✅ instead of a bullet, `error` shows ⛔.
-- **Classes**: `circle`, `image`, `filename`, `icon`, `icon-inline`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
+- **Classes**: `circle`, `image`, `filename`, `icon`, `icon-inline`, `svg-white`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
 - **Video**: `data-autoplay` plays while the slide is shown.
 - **Animation between slides**: give an element on both slides the same `style="view-transition-name: …"`.
 - **`Note:`** starts speaker notes. They are kept off the slide; there is no presenter view yet.

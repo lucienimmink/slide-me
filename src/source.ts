@@ -1,8 +1,10 @@
 import decks from 'virtual:decks';
 
 export interface DeckLocation {
-  /** Where the Markdown is fetched from; relative URLs in the deck resolve against this. */
+  /** Where the Markdown is fetched from. */
   url: URL;
+  /** What relative URLs in the deck resolve against. */
+  base: URL;
   /** What a leading slash in the deck (`/assets/photo.jpg`) points to: the deck's folder or repository. */
   root: URL;
   /** For decks in `/contents`: where `/shared/…` points to, the assets that decks have in common. */
@@ -21,6 +23,7 @@ export function locate(deck: string): DeckLocation {
     const folder = local.path.includes('/') ? local.path.split('/')[0] : undefined;
     return {
       url,
+      base: url,
       root: new URL(folder ? `contents/${folder}/` : 'contents/', document.baseURI),
       folder,
       shared: new URL('shared/', document.baseURI),
@@ -43,7 +46,10 @@ export function locate(deck: string): DeckLocation {
   if (url.hostname === 'raw.githubusercontent.com') {
     root = new URL(/^(?:\/[^/]+){2}\/(?:refs\/(?:heads|tags)\/)?[^/]+\//.exec(url.pathname)?.[0] ?? '/', url);
   }
-  return { url, root, trusted: false };
+  // The decks made for reveal.js keep their Markdown in /src or /content, but write URLs as seen from the page
+  // that shows them, in the root of the repository.
+  const base = /^(?:src|content)\/[^/]+$/.test(url.href.slice(root.href.length)) ? root : url;
+  return { url, base, root, trusted: false };
 }
 
 export async function load({ url }: DeckLocation): Promise<string> {
