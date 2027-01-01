@@ -1,8 +1,12 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import decks from 'virtual:decks';
+import talks from '../contents/talks.json';
 
-/** The start page: pick a deck from `/contents`, or open one by URL. */
+/** What `?deck=` accepts: the name of a deck in `/contents`, or a URL for the talks that live elsewhere. */
+const choices = [...talks.map(({ title, url }) => ({ title, deck: url })), ...decks.map(({ title, id }) => ({ title, deck: id }))];
+
+/** The start page: pick a deck, or open one by URL. */
 @customElement('deck-picker')
 export class DeckPicker extends LitElement {
   protected override createRenderRoot() {
@@ -14,7 +18,7 @@ export class DeckPicker extends LitElement {
       <h1>Slide me</h1>
       <nav aria-label="Decks">
         <ul>
-          ${decks.map(({ id, title }) => html`<li><a href="?${new URLSearchParams({ deck: id })}">${title}</a></li>`)}
+          ${choices.map(({ title, deck }) => html`<li><a href="?${new URLSearchParams({ deck })}">${title}</a></li>`)}
         </ul>
       </nav>
       <form>
