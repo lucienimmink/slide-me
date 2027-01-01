@@ -19,10 +19,12 @@
     text-align: start;
     box-shadow: 0 5px 15px rgb(0 0 0 / 0.15);
 
+    &:has(+ .filename) { margin-bottom: 0; }
+
     > code {
       position: relative;
       display: block;
-      max-height: 22em;
+      max-height: 20.5em;
       padding: 0.25em 0.5em;
       overflow: auto;
       color: #d6deeb;

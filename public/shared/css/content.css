@@ -131,11 +131,15 @@
   .svg-white { filter: brightness(0) invert(1); }
   .icon { width: 1.5em; margin: 0; }
   .icon-inline { vertical-align: -0.15em; }
+  /* The caption of a code block: same width, and attached to it. */
   .filename {
     width: 90%;
-    margin: calc(var(--gap) * -1) auto 0;
+    margin: 0 auto var(--gap);
     padding: 0.25em 0;
     font-size: 0.75em;
+    color: white;
+    background-color: #333;
+    border-radius: 0 0 5px 5px;
 
     .icon { width: 1em; }
   }
