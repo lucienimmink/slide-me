@@ -145,6 +145,9 @@ function collectSteps(content: HTMLElement): Step[] {
   let order = 0;
   for (const element of content.querySelectorAll<HTMLElement>('.fragment, code[data-lines]')) {
     if (element.classList.contains('fragment')) {
+      const color = /(?:^|\s)highlight-(?:current-)?([a-z]+)(?:\s|$)/.exec(element.className)?.[1];
+      if (color) element.style.setProperty('--highlight', `var(--highlight-${color}, ${color})`);
+
       const index = element.dataset.fragmentIndex;
       const group = index === undefined ? undefined : groups.get(index);
       if (group) group.push(element);

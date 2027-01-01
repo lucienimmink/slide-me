@@ -50,7 +50,7 @@ lang: en
 
 - **Front matter** (optional): `title`, `lang`, `theme` and `components`.
 - **Slide**: `data-theme` (`black`, `yellow` or `white`; stays in effect until the next one), `data-background-emoji` (fits the slide, faintly behind the text), `data-background-color`, `data-background-image` (covers the slide) with `data-background-alt` and `data-background-size="contain"`.
-- **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `data-fragment-index` sets the order.
+- **Steps**: `fragment`, plus `fade-up`, `fade-out`, `semi-fade-out`, `fade-in-then-out` or `fade-in-then-semi-out`. `highlight-red` is visible from the start and changes colour at its step; any CSS colour name works, and `highlight-current-red` changes back at the next step. `data-fragment-index` sets the order.
 - **Code**: ` ```js[0|5,9|12-14] ` highlights lines step by step; `0` shows all.
 - **List items**: `check` (or `checked`) shows ✅ instead of a bullet, `error` shows ⛔.
 - **Classes**: `circle`, `image`, `filename`, `icon`, `icon-inline`, `svg-white`, `muted`, `small`, `w-80`, `w-90`, `h-80`, `h-90`.
@@ -70,7 +70,7 @@ Anyone can put a URL behind `?deck=`, so those decks are sanitised: scripts, eve
 
 ## Keyboard
 
-`Space` next, `Shift+Space` previous, arrows to move between slides, `Esc` overview, `F` full screen, `B` black screen, `?` everything else. Print the page to get a PDF.
+`Space` or a click next, `Shift+Space` previous, arrows to move between slides, `Esc` overview, `F` full screen, `B` black screen, `?` everything else. Print the page to get a PDF.
 
 ## Browsers
 

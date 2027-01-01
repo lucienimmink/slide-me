@@ -197,6 +197,23 @@ export class SlideDeck extends LitElement {
     action();
   };
 
+  /** A click anywhere on the slide is "next", except on something that has a use for it itself. */
+  private onClick = (event: MouseEvent) => {
+    if (this.overview || event.defaultPrevented || !getSelection()?.isCollapsed) return;
+    const path = event.composedPath();
+    const inUse = path
+      .slice(0, path.indexOf(event.currentTarget!))
+      .some(
+        (target) =>
+          target instanceof Element &&
+          (target.localName.includes('-') ||
+            target.matches('a, button, input, select, textarea, label, summary, video, audio, iframe, [contenteditable]')),
+      );
+    if (inUse) return;
+    this.settle();
+    this.next();
+  };
+
   private onPointerDown = (event: PointerEvent) => {
     this.swipe = event.pointerType === 'touch' && event.isPrimary ? { x: event.clientX, y: event.clientY } : undefined;
   };
@@ -260,6 +277,7 @@ export class SlideDeck extends LitElement {
         class="slides"
         ?data-overview=${this.overview}
         ?inert=${this.paused}
+        @click=${this.onClick}
         @pointerdown=${this.onPointerDown}
         @pointerup=${this.onPointerUp}
       >
@@ -313,7 +331,7 @@ export class SlideDeck extends LitElement {
 
   private renderHelp() {
     const keys = [
-      ['Space, Enter, PageDown', 'Next step or slide'],
+      ['Space, Enter, PageDown, click', 'Next step or slide'],
       ['Shift+Space, PageUp', 'Previous step or slide'],
       ['← →', 'Previous or next slide, skipping vertical ones'],
       ['↑ ↓', 'Previous or next vertical slide'],

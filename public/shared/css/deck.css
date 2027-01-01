@@ -89,7 +89,7 @@ body {
 /* ------------------------------------------------------------ fragments */
 
 .fragment[data-step] {
-  transition: opacity 0.2s, visibility 0.2s, translate 0.2s;
+  transition: opacity 0.2s, visibility 0.2s, translate 0.2s, color 0.2s;
 
   &[data-step='pending'] { opacity: 0; visibility: hidden; }
 
@@ -98,11 +98,16 @@ body {
   &.fade-in-then-out[data-step='past'] { opacity: 0; visibility: hidden; }
 
   &.fade-out,
-  &.semi-fade-out {
+  &.semi-fade-out,
+  &[class*='highlight-'] {
     &[data-step='pending'] { opacity: 1; visibility: inherit; }
   }
   &.fade-out:not([data-step='pending']) { opacity: 0; visibility: hidden; }
   &.semi-fade-out:not([data-step='pending']) { opacity: 0.5; }
+
+  /* --highlight is the colour in the class name, see render.ts. */
+  &[class*='highlight-']:not([data-step='pending']) { color: var(--highlight); }
+  &[class*='highlight-current-'][data-step='past'] { color: inherit; }
 }
 
 /* ------------------------------------------------------------ overview */
